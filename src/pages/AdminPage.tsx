@@ -338,7 +338,7 @@ export default function AdminPage() {
     try {
       await actOnAdminAgent(agent.id, patch);
       setNotice(`${agent.agent_code} updated.`);
-      void fetchDir(offset);
+      await fetchDir(offset);
     } catch (err) {
       setRowError({ id: agent.id, message: err instanceof Error ? err.message : 'The change was not applied.' });
     } finally {
