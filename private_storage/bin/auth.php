@@ -2016,6 +2016,13 @@ $t->test('IMEI access is limited to approved administrative files', function (Te
         'Domain/ProfileController.php'  => 'display',
         // The enrolment rule, used only by provision_agent.php.
         'Domain/Validator.php' => 'administrative',
+        // ABH enrolment writes IMEI as a device attribute at registration.
+        'Database/AbhAgentRepository.php' => 'administrative',
+        // ABH public registration records the IMEI as a device attribute.
+        'Domain/AbhAgentRegistrationController.php' => 'administrative',
+        // ABH authenticator mirrors the device IMEI into the context; never a
+        // credential, never an authorisation factor.
+        'Security/AbhAuthenticator.php' => 'administrative',
         // An accessor on the context, mirroring the agent row. No route reads
         // it to make an authorisation decision.
         'Security/AuthContext.php' => 'accessor',
